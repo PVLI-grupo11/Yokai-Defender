@@ -7,7 +7,7 @@ import Bullet from "./bullet.js";
 const MAX_UPGRADES = 5;     // veces que se puede mejorar un yokai
 const UPGRADE_MULT = 1.25;  // cada mejora multiplica el daño o la velocidad de disparo
 const BASE_DAMAGE = 25;     // daño de cada bala sin mejoras
-
+const ROOT_EVERY = 3;       // cadencia enraizado
 // clase base de la que hereda cada tipo de yokai
 export default class Yokai extends Phaser.GameObjects.Container {
 
@@ -105,9 +105,17 @@ export class FireYokai extends Yokai {
 export class PlantYokai extends Yokai {
   static cost = 100;
 
-  constructor(scene, x, y) { super(scene, x, y, "yokai-plant", 150, 1500); }
+  constructor(scene, x, y) {
+    super(scene, x, y, "yokai-plant", 150, 1500);
+    this.shots = 0; // disparos que lleva
+  }
 
-  shoot() { new Bullet(this.scene, this.x, this.y, 0x4caf50, BASE_DAMAGE * this.damageMult, "plant"); }
+  // cada ROOT_EVERY disparos, la bala enraíza al enemigo
+  shoot() {
+    this.shots++;
+    const bullet = new Bullet(this.scene, this.x, this.y, 0x4caf50, BASE_DAMAGE * this.damageMult, "plant");
+    if (this.shots % ROOT_EVERY === 0) bullet.effect = "root";  
+  }
 }
 
 // dispara agua
@@ -116,5 +124,9 @@ export class WaterYokai extends Yokai {
 
   constructor(scene, x, y) { super(scene, x, y, "yokai-water", 100, 1500); }
 
-  shoot() { new Bullet(this.scene, this.x, this.y, 0x3f88c5, BASE_DAMAGE * this.damageMult, "water"); }
+  // todas sus balas ralentizan al enemigo
+  shoot() {
+    const bullet = new Bullet(this.scene, this.x, this.y, 0x3f88c5, BASE_DAMAGE * this.damageMult, "water");
+    bullet.effect = "slow";
+  }
 }

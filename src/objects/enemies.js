@@ -8,6 +8,10 @@ const BAR_HEIGHT = 5;
 
 const FLASH_TIME = 80; //ms que el enemigo se queda en blanco al recibir daño
 
+const ROOT_TIME = 3000; //ms que se queda parado al enraizarlo
+const SLOW_TIME = 3000; //ms que dura la ralentización
+const SLOW_MULT = 0.75; ///multiplicador por la velocidad
+
 //lo que multiplica cada cosa
 const DAMAGEPELEMENT = {
   fire:  { fire: 1,   plant: 1.5, water: 0.5 }, 
@@ -24,7 +28,10 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
     this.row = row;           //fila en la que está (para que los yokais lo detecten)
     this.health = health;
     this.maxHealth = health;  //para calcular cuanto ocupa la barra
-    this.speed = speed;
+    this.speed = speed;    
+    this.baseSpeed = speed; //vel sin efect
+    this.rootTimer = null;    //temporizador del enraizado
+    this.slowTimer = null;    //temporizador de la ralentizacio
     this.element = type;      //fire, water o plant (para saber cuanto daño le hace cada bala)
     this.flashTimer = null;   //temporizador del parpadeo
 
@@ -76,6 +83,41 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
   // muere (aquí irá la animación de muerte)
   die() {
     this.destroy();
+  }
+
+  // se queda parado el tiempo puesto en Root:Time
+  root() {
+    if (!this.active) return; 
+
+    if (this.rootTimer) this.rootTimer.remove();
+    this.rootTimer = this.scene.time.delayedCall(ROOT_TIME, () => {
+      this.rootTimer = null;
+      this.updateSpeed();
+    });
+    this.updateSpeed();
+  }
+
+  // va más lento el tiempo puesto en SLOW_TIME
+  slow() {
+    if (!this.active) return; 
+
+    if (this.slowTimer) this.slowTimer.remove();
+    this.slowTimer = this.scene.time.delayedCall(SLOW_TIME, () => {
+      this.slowTimer = null;
+      this.updateSpeed();
+    });
+    this.updateSpeed();
+  }
+
+  // calcula la velocidad según los efectos que tenga
+  updateSpeed() {
+    if (!this.active) return; //ha muerto antes de que se acabe el efecto
+
+    this.speed = this.baseSpeed;
+    if (this.slowTimer) this.speed *= SLOW_MULT; //si es el de agua el que choca
+    if (this.rootTimer) this.speed = 0; //si es el de planta
+
+    this.body.setVelocityX(-this.speed);
   }
 
 
