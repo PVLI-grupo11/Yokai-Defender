@@ -9,11 +9,18 @@ const GRID_X = 160, GRID_Y = 80;
 
 const EAT_DAMAGE = 20; // vida que quita un enemigo por segundo
 
+const LOSE_ZOOM = 3;          // cuánto se acerca la cámara al enemigo que llega al templo
+const LOSE_ZOOM_TIME = 1500;  // ms que tarda en hacer el zoom
+
 export default class Level extends Phaser.Scene {
   constructor() { super("level"); }
 
   // las imágenes ya las ha cargado el menú principal (start.js)
   create() {
+    this.gameOver = false;    // true cuando un enemigo llega al templo
+    this.time.paused = false; // por si venimos de una partida perdida (ver lose)
+    this.input.enabled = true;
+
     // fondo
     this.add.image(0, 0, "background").setOrigin(0);
 
@@ -64,7 +71,33 @@ export default class Level extends Phaser.Scene {
 
   // Phaser llama a update en cada frame. time: ms desde que empezó el juego, delta: ms desde el frame anterior
   update(time, delta) {
+    if (this.gameOver) return; // la partida ya ha acabado, solo queda el zoom
+
     this.waves.update(delta);
+
+    // si algún enemigo llega al templo (a la izquierda del tablero), se pierde
+    const enemies = this.enemies.getChildren();
+    for (let i = 0; i < enemies.length; i++) {
+      if (enemies[i].x < GRID_X) {
+        this.lose(enemies[i]);
+        return;
+      }
+    }
+  }
+
+  // se ha perdido, se para todo, la cámara se acerca al enemigo y luego sale la pantalla final
+  lose(enemy) {
+    this.gameOver = true;
+    this.physics.pause();       // nadie se mueve
+    this.time.paused = true;    // los yokais dejan de disparar y no se genera alegría
+    this.input.enabled = false; // no se puede pulsar nada
+
+    const camera = this.cameras.main;
+    camera.pan(enemy.x, enemy.y, LOSE_ZOOM_TIME, "Sine.easeInOut");
+    camera.zoomTo(LOSE_ZOOM, LOSE_ZOOM_TIME, "Sine.easeInOut", false, (cam, progress) => {
+      // progress va de 0 a 1; cuando llega a 1 el zoom ha terminado
+      if (progress === 1) this.scene.start("result", { win: false });
+    });
   }
 
   // suma o resta alegría y actualiza el HUD

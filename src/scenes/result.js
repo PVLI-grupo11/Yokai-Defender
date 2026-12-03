@@ -1,6 +1,8 @@
-import { styles } from "../game.js";
+import Button from "../ui/button.js";
+import MenuScene from "./menuScene.js";
 
-export default class Result extends Phaser.Scene {
+// pantalla final: victoria o derrota
+export default class Result extends MenuScene {
   constructor() {
     super("result");
   }
@@ -11,12 +13,24 @@ export default class Result extends Phaser.Scene {
   }
 
   create() {
+    this.addBackground();
+    this.addPanel(170, 130, 460, 260);
+
     let title = "Resultado";
-    if (this.win === true) title = "¡Victoria!";
-    else if (this.win === false) title = "Derrota";
-    this.add.text(400, 200, title, styles.title).setOrigin(0.5);
-    this.add.text(400, 300, "Inicio", styles.title).setOrigin(0.5)
-      .setInteractive()
-      .on("pointerdown", () => this.scene.start("start"));
+    let message = "";
+    if (this.win === true) {
+      title = "¡Victoria!";
+      message = "Has protegido el templo\nde todas las oleadas";
+    }
+    else if (this.win === false) {
+      title = "Derrota";
+      message = "Un enemigo ha llegado\nal templo";
+    }
+
+    this.addTitle(210, title, 64);
+    this.addText(400, 310, message, 24).setOrigin(0.5);
+
+    new Button(this, 400, 450, "Reintentar", () => this.scene.start("level"));
+    new Button(this, 400, 525, "Menú", () => this.scene.start("start"));
   }
 }
