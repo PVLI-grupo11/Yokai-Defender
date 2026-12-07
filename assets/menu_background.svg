@@ -2,16 +2,72 @@
   <defs>
     <!-- cielo de atardecer -->
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a1b5e"/>
-      <stop offset="1" stop-color="#c0505a"/>
+      <stop offset="0" stop-color="#3a2b6e"/>
+      <stop offset="0.6" stop-color="#c9607a"/>
+      <stop offset="1" stop-color="#f4a96c"/>
     </linearGradient>
   </defs>
 
   <rect width="800" height="600" fill="url(#sky)"/>
 
-  <!-- sol -->
-  <circle cx="400" cy="520" r="160" fill="#f4a95c"/>
+  <!-- nubes -->
+  <g fill="#ffffff" opacity="0.35">
+    <ellipse cx="130" cy="110" rx="70" ry="16"/>
+    <ellipse cx="170" cy="98" rx="40" ry="14"/>
+    <ellipse cx="560" cy="80" rx="80" ry="15"/>
+    <ellipse cx="600" cy="68" rx="45" ry="13"/>
+  </g>
+
+  <!-- sol poniéndose -->
+  <circle cx="540" cy="470" r="70" fill="#ffd27a"/>
+
+  <!-- montañas del fondo -->
+  <path d="M380 520 L480 430 L560 470 L640 410 L800 500 L800 520 Z" fill="#7a4a7a"/>
+
+  <!-- montaña grande con nieve -->
+  <path d="M-40 520 L225 300 Q260 278 295 300 L560 520 Z" fill="#4a3366"/>
+  <path d="M225 300 Q260 278 295 300 L328 328 L308 322 L292 338 L276 322 L260 340 L244 322 L228 338 L212 322 L192 328 Z" fill="#fdf4ff"/>
+
+  <!-- pagoda roja -->
+  <!-- aguja -->
+  <rect x="687" y="150" width="6" height="85" fill="#2b2433"/>
+  <g fill="#2b2433">
+    <ellipse cx="690" cy="170" rx="9" ry="4"/>
+    <ellipse cx="690" cy="185" rx="9" ry="4"/>
+    <ellipse cx="690" cy="200" rx="9" ry="4"/>
+    <ellipse cx="690" cy="215" rx="9" ry="4"/>
+  </g>
+  <!-- piso de arriba -->
+  <rect x="660" y="255" width="60" height="55" fill="#c8382e"/>
+  <rect x="678" y="268" width="24" height="30" fill="#7a1f1a"/>
+  <path d="M620 260 L760 260 L775 250 L725 232 L655 232 L605 250 Z" fill="#2b2433"/>
+  <!-- piso del medio -->
+  <rect x="650" y="335" width="80" height="60" fill="#c8382e"/>
+  <rect x="675" y="350" width="30" height="32" fill="#7a1f1a"/>
+  <path d="M605 340 L775 340 L792 328 L735 308 L645 308 L588 328 Z" fill="#2b2433"/>
+  <!-- piso de abajo -->
+  <rect x="640" y="420" width="100" height="100" fill="#c8382e"/>
+  <rect x="672" y="445" width="36" height="75" fill="#7a1f1a"/>
+  <path d="M590 425 L790 425 L808 412 L745 390 L635 390 L572 412 Z" fill="#2b2433"/>
+  <!-- barandillas -->
+  <rect x="655" y="310" width="70" height="4" fill="#f2d07a"/>
+  <rect x="645" y="395" width="90" height="4" fill="#f2d07a"/>
+
+  <!-- árboles -->
+  <g fill="#2f4a3a">
+    <circle cx="20" cy="520" r="45"/>
+    <circle cx="85" cy="510" r="40"/>
+    <circle cx="150" cy="525" r="38"/>
+    <circle cx="560" cy="525" r="35"/>
+    <circle cx="610" cy="515" r="30"/>
+    <circle cx="785" cy="520" r="35"/>
+  </g>
+  <g fill="#3d5e48">
+    <circle cx="50" cy="535" r="35"/>
+    <circle cx="120" cy="540" r="30"/>
+    <circle cx="590" cy="540" r="28"/>
+  </g>
 
   <!-- suelo -->
-  <rect y="520" width="800" height="80" fill="#2d1838"/>
+  <rect y="530" width="800" height="70" fill="#2d1838"/>
 </svg>

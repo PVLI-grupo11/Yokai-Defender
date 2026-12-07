@@ -15,6 +15,11 @@ const LOSE_ZOOM_TIME = 1500;  // ms que tarda en hacer el zoom
 export default class Level extends Phaser.Scene {
   constructor() { super("level"); }
 
+  // data.endless, true para jugar el modo infinito
+  init(data) {
+    this.endless = data.endless === true;
+  }
+
   // las imágenes ya las ha cargado el menú principal (start.js)
   create() {
     this.gameOver = false;    // true cuando un enemigo llega al templo
@@ -67,6 +72,29 @@ export default class Level extends Phaser.Scene {
 
     // oleadas de enemigos (necesita el HUD ya creado)
     this.waves = new WaveManager(this);
+
+    // con Escape también se pausa
+    this.input.keyboard.on("keydown-ESC", () => this.openPause());
+  }
+
+  // para el nivel y abre el menú de pausa encima
+  openPause() {
+    if (this.gameOver) return; // durante el zoom de la derrota no se puede pausar
+    this.scene.pause();        // se para todo: update, enemigos, disparos, alegría...
+    this.scene.launch("pause", { endless: this.endless }); // launch abre la escena sin cerrar esta
+  }
+
+  // se han pasado todas las oleadas: el nivel se para y sale la pantalla de victoria encima,
+  // que deja elegir entre volver al menú o seguir en el modo infinito (ver continueEndless)
+  win() {
+    this.scene.pause();
+    this.scene.launch("result", { win: true });
+  }
+
+  // la pantalla de victoria la llama para seguir jugando la misma partida en el modo infinito
+  continueEndless() {
+    this.endless = true;
+    this.scene.resume();
   }
 
   // Phaser llama a update en cada frame. time: ms desde que empezó el juego, delta: ms desde el frame anterior
@@ -75,7 +103,7 @@ export default class Level extends Phaser.Scene {
 
     this.waves.update(delta);
 
-    // si algún enemigo llega al templo (a la izquierda del tablero), se pierde
+    // si algún enemigo llega al templo, se pierde
     const enemies = this.enemies.getChildren();
     for (let i = 0; i < enemies.length; i++) {
       if (enemies[i].x < GRID_X) {
@@ -96,7 +124,7 @@ export default class Level extends Phaser.Scene {
     camera.pan(enemy.x, enemy.y, LOSE_ZOOM_TIME, "Sine.easeInOut");
     camera.zoomTo(LOSE_ZOOM, LOSE_ZOOM_TIME, "Sine.easeInOut", false, (cam, progress) => {
       // progress va de 0 a 1; cuando llega a 1 el zoom ha terminado
-      if (progress === 1) this.scene.start("result", { win: false });
+      if (progress === 1) this.scene.start("result", { win: false, endless: this.endless, wave: this.waves.wave });
     });
   }
 

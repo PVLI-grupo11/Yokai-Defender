@@ -3,6 +3,7 @@ import Level from "./scenes/level.js";
 import Result from "./scenes/result.js";
 import Credits from "./scenes/credits.js";
 import Encyclopedia from "./scenes/encyclopedia.js";
+import Pause from "./scenes/pause.js";
 
 // estilos para el juego (textos y movidas)
 export const styles = {
@@ -32,5 +33,5 @@ new Phaser.Game({
   physics: {
     default: "arcade"
   },
-  scene: [ Start, Level, Result, Credits, Encyclopedia ]
+  scene: [ Start, Level, Result, Credits, Encyclopedia, Pause ]
 });

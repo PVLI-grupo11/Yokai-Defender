@@ -12,6 +12,12 @@ const ROOT_TIME = 3000; //ms que se queda parado al enraizarlo
 const SLOW_TIME = 3000; //ms que dura la ralentización
 const SLOW_MULT = 0.75; ///multiplicador por la velocidad
 
+// al morir sale volando
+const FLY_GRAVITY = 900;   // gravedad que le hace caer
+const FLY_JUMP = -350;     // velocidad hacia arriba del salto (negativa = hacia arriba)
+const FLY_SPIN = 500;      // grados por segundo que gira
+const FLY_TIME = 1200;     // ms que tarda en desaparecer
+
 //lo que multiplica cada cosa
 const DAMAGEPELEMENT = {
   fire:  { fire: 1,   plant: 1.5, water: 0.5 }, 
@@ -43,7 +49,7 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
     this.createHealthBar();
   }
 
-   //ha empezado a entrar en la pantalla (el enemigo es visible)
+   //ha empezado a entrar en la pantalla
   isOnScreen() {
     return this.x - this.displayWidth / 2 < this.scene.scale.width;
   }
@@ -80,9 +86,30 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
     this.shake();
   }
 
-  // muere (aquí irá la animación de muerte)
+  // muere: sale volando y desaparece
   die() {
+    this.flyAway();
     this.destroy();
+  }
+
+  // crea una copia del enemigo que sale volando hacia atrás dando vueltas y cae por la gravedad.
+  // Es una copia y no el enemigo de verdad para que no la vean los yokais, las balas ni las oleadas
+  flyAway() {
+    const corpse = this.scene.physics.add.image(this.x, this.y, this.texture.key)
+      .setScale(this.scaleX, this.scaleY)
+      .setDepth(10);
+
+    corpse.setGravityY(FLY_GRAVITY);
+    corpse.setVelocity(Phaser.Math.Between(100, 250), FLY_JUMP); // hacia atrás (derecha) y hacia arriba
+    corpse.setAngularVelocity(FLY_SPIN);
+
+    // se va haciendo transparente y al final se borra
+    this.scene.tweens.add({
+      targets: corpse,
+      alpha: 0,
+      duration: FLY_TIME,
+      onComplete: () => corpse.destroy()
+    });
   }
 
   // se queda parado el tiempo puesto en Root:Time

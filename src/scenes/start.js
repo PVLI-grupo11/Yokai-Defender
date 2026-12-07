@@ -36,8 +36,9 @@ export default class Start extends MenuScene {
     // el título flota arriba y abajo sin parar
     this.tweens.add({ targets: title, y: 140, duration: 2000, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
 
-    new Button(this, 400, 300, "Jugar", () => this.scene.start("level"));
-    new Button(this, 400, 375, "Enciclopedia", () => this.scene.start("encyclopedia"));
-    new Button(this, 400, 450, "Créditos", () => this.scene.start("credits"));
+    new Button(this, 400, 280, "Jugar", () => this.scene.start("level", { endless: false }));
+    new Button(this, 400, 350, "Modo infinito", () => this.scene.start("level", { endless: true }));
+    new Button(this, 400, 420, "Enciclopedia", () => this.scene.start("encyclopedia"));
+    new Button(this, 400, 490, "Créditos", () => this.scene.start("credits"));
   }
 }

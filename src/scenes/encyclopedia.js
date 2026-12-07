@@ -11,9 +11,9 @@ const YOKAIS = [
 ];
 
 const ENEMIES = [
-  { image: "enemy-fire", name: "Espíritu de Fuego", text: "Vida: 100  ·  Velocidad: muy rápida\nCorre por el carril y llega antes que nadie a tus defensas." },
-  { image: "enemy-plant", name: "Espíritu de Planta", text: "Vida: 100  ·  Velocidad: lenta\nAvanza despacio, pero no deja de avanzar." },
-  { image: "enemy-water", name: "Espíritu de Agua", text: "Vida: 200  ·  Velocidad: muy lenta\nEl más duro del ejército de la Desesperación: aguanta el doble de golpes." },
+  { image: "enemy-fire", name: "Espíritu de Fuego", text: "Vida: baja  ·  Velocidad: muy rápida\nCorre por el carril y llega antes que nadie a tus defensas." },
+  { image: "enemy-plant", name: "Espíritu de Planta", text: "Vida: media  ·  Velocidad: lenta\nAvanza despacio, pero no deja de avanzar." },
+  { image: "enemy-water", name: "Espíritu de Agua", text: "Vida: alta  ·  Velocidad: muy lenta\nEl más duro del ejército de la Desesperación: aguanta el doble de golpes." },
 ];
 
 const ROW_START = 200; // y de la primera ficha

@@ -3,7 +3,7 @@ export default class MenuScene extends Phaser.Scene {
   // fuente de los menús 
   static FONT = '"Shippori Mincho", serif';
 
-  // fondo común de los menús: atardecer
+  // fondo común de los menús: atardecer con una montaña y una pagoda
   addBackground() {
     this.add.image(0, 0, "menu-background").setOrigin(0);
   }

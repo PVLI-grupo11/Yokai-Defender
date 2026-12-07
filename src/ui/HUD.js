@@ -10,22 +10,17 @@ export default class HUD {
     this.upgradeMenu = null; // menú de mejoras abierto (o null)
 
     // barra superior
-    scene.add.text(60, 30, "Volver", styles.button).setOrigin(0.5)
+    scene.add.text(60, 30, "Pausa", styles.button).setOrigin(0.5)
       .setInteractive()
-      .on("pointerdown", () => scene.scene.start("start"));
+      .on("pointerdown", () => scene.openPause());
 
     // alegría
     this.joyIcon = scene.add.circle(140, 30, 10, 0xffd23f).setStrokeStyle(1, 0xffffff); // icono de alegría
     this.joy = scene.add.text(158, 30, "Alegría: " + scene.joy, styles.button).setOrigin(0, 0.5);
     this.joyGain = scene.add.text(0, 30, "", styles.yokai_slot).setOrigin(0, 0.5);
 
-    // indicador oleada
-    this.waveText = scene.add.text(530, 30, "", styles.button).setOrigin(0.5);
-
-    // botón para ir a resultado
-    scene.add.text(750, 30, "Fin", styles.button).setOrigin(0.5)
-      .setInteractive()
-      .on("pointerdown", () => scene.scene.start("result"));
+    // indicador oleada (pegado a la derecha: origen 1 = el texto crece hacia la izquierda)
+    this.waveText = scene.add.text(780, 30, "", styles.button).setOrigin(1, 0.5);
 
     // templo
     scene.add.rectangle(10, 80, 140, 520).setOrigin(0).setStrokeStyle(1, 0xffffff);
