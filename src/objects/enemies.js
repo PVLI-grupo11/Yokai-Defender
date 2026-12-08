@@ -12,6 +12,9 @@ const ROOT_TIME = 3000; //ms que se queda parado al enraizarlo
 const SLOW_TIME = 3000; //ms que dura la ralentización
 const SLOW_MULT = 0.75; ///multiplicador por la velocidad
 
+const BURN_TICKS = 3;       //tandas en las que se reparte el daño de la quemadura
+const BURN_TICK_TIME = 1000; //ms entre tandas
+
 // al morir sale volando
 const FLY_GRAVITY = 900;   // gravedad que le hace caer
 const FLY_JUMP = -350;     // velocidad hacia arriba del salto (negativa = hacia arriba)
@@ -40,6 +43,8 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
     this.slowTimer = null;    //temporizador de la ralentizacio
     this.element = type;      //fire, water o plant (para saber cuanto daño le hace cada bala)
     this.flashTimer = null;   //temporizador del parpadeo
+    this.burnTimer = null;    //temporizador de la quemadura
+    this.burnLeft = 0;        //daño de quemadura que falta por hacer
 
     scene.add.existing(this);
     scene.enemies.add(this);
@@ -134,6 +139,32 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
       this.updateSpeed();
     });
     this.updateSpeed();
+  }
+
+  // se quema: recibe el daño en BURN_TICKS tandas, una cada BURN_TICK_TIME.
+  // Si ya ardía, el daño nuevo se suma al que le queda, así no se pierde nada
+  burn(damage, element) {
+    if (!this.active) return;
+
+    this.burnLeft += damage;
+    this.burnTickDamage = damage / BURN_TICKS;
+    this.burnElement = element;
+    if (this.burnTimer) return;
+
+    this.burnTimer = this.scene.time.addEvent({ delay: BURN_TICK_TIME, loop: true, callback: () => this.burnTick() });
+    this.burnTick(); // la primera tanda cae nada más tocarle
+  }
+
+  // una tanda de la quemadura
+  burnTick() {
+    if (!this.active || this.burnLeft <= 0) { //ha muerto o ya no le queda quemadura
+      this.burnTimer.remove();
+      this.burnTimer = null;
+      return;
+    }
+    const tick = Math.min(this.burnTickDamage, this.burnLeft); //si le queda menos de lo que toca, solo hace ese daño
+    this.burnLeft -= tick;
+    this.damage(tick, this.burnElement);
   }
 
   // calcula la velocidad según los efectos que tenga

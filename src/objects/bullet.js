@@ -1,25 +1,29 @@
 const BULLET_SPEED = 300;
+const HITBOX = 12; // tamaño de la caja de choque, más pequeña que el dibujo (24x24)
 
 // clase de la bala
-export default class Bullet extends Phaser.GameObjects.Rectangle {
+export default class Bullet extends Phaser.GameObjects.Image {
 
-  constructor(scene, x, y, color, damage, element, atraviesa = false) {
-    super(scene, x, y, 12, 12, color);
+  // texture: "bullet-fire", "bullet-water", "bullet-plant" o "bullet-root"
+  constructor(scene, x, y, texture, damage, element, atraviesa = false) {
+    super(scene, x, y, texture);
 
     this.damage = damage;
     this.element = element;      // fire, water o plant: el del yokai que la dispara
     this.atraviesa = atraviesa;  // para las balas de fuego que atraviesan a los enemigos
     if (atraviesa) this.hitEnemies = []; // el overlap puede repetirse mientras sigue tocando al enemigo
-    this.effect = null;          // "root" enraíza o "slow" ralentiza, lo pone el yokai que la dispara
+    this.effect = null;          // "root" enraíza, "slow" ralentiza o "burn" quema, lo pone el yokai que la dispara
 
     scene.add.existing(this);
     scene.bullets.add(this);
+    this.body.setSize(HITBOX, HITBOX);
     this.body.setVelocityX(BULLET_SPEED);
   }
 
   hit(enemy) { //depende del tipo de bala funciona de una manera u otra
     if (this.active && (!this.atraviesa || !this.hitEnemies.includes(enemy))) {
-      enemy.damage(this.damage, this.element);
+      if (this.effect === "burn") enemy.burn(this.damage, this.element); // el mismo daño, pero repartido en tandas
+      else enemy.damage(this.damage, this.element);
       if (this.effect === "root") enemy.root();
       else if (this.effect === "slow") enemy.slow();
       if (this.atraviesa) this.hitEnemies.push(enemy);

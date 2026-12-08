@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- gota de agua -->
+  <path d="M2 12C6 9 9 6 14 6a6 6 0 0 1 0 12c-5 0-8-3-12-6Z" fill="#3fb0e0" stroke="#0f2c4d" stroke-width="1.5" stroke-linejoin="round"/>
+  <ellipse cx="15" cy="10" rx="2.5" ry="1.5" fill="#e8f7ff"/>
+</svg>

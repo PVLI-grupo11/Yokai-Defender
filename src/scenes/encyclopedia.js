@@ -5,7 +5,7 @@ import * as Yokais from "../objects/yokais.js"; // todas las clases de yokais: Y
 // fichas de la enciclopedia: imagen, nombre y descripción 
 const YOKAIS = [
   { image: "yokai-joy", name: "Yokai Alegría", text: "Coste: " + Yokais.JoyYokai.cost + "  ·  Vida: 100\nNo ataca, pero genera 25 de alegría cada 6 segundos. Mejor ponerlo atrás, cerca del templo." },
-  { image: "yokai-fire", name: "Yokai de Fuego", text: "Coste: " + Yokais.FireYokai.cost + "  ·  Vida: 100\nDispara bolas de fuego que atraviesan a todos los enemigos de su carril." },
+  { image: "yokai-fire", name: "Yokai de Fuego", text: "Coste: " + Yokais.FireYokai.cost + "  ·  Vida: 100\nDispara bolas de fuego que atraviesan a todos los enemigos de su carril y los queman: el daño llega poco a poco." },
   { image: "yokai-plant", name: "Yokai de Planta", text: "Coste: " + Yokais.PlantYokai.cost + "  ·  Vida: 150\nEl más resistente. Sus disparos golpean al primer enemigo que encuentran." },
   { image: "yokai-water", name: "Yokai de Agua", text: "Coste: " + Yokais.WaterYokai.cost + "  ·  Vida: 100\nLanza chorros de agua que golpean al primer enemigo del carril." },
 ];

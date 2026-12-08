@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- semilla con raíces: enraíza al enemigo -->
+  <path d="M7 14c-3 1-5 3-6 6M8 16c-1 2-1 4 0 7M6 12c-2-1-4-1-6 0" fill="none" stroke="#6b3f1f" stroke-width="1.5" stroke-linecap="round"/>
+  <ellipse cx="14" cy="12" rx="8" ry="6.5" fill="#a46a3a" stroke="#1f3d17" stroke-width="1.5"/>
+  <path d="M14 6c1-3 4-5 7-5 0 3-3 5-7 5Z" fill="#54ad3a" stroke="#1f3d17" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="16" cy="10" rx="2" ry="1.3" fill="#d9a066"/>
+</svg>

@@ -1,8 +1,7 @@
 import { styles, configs } from "../game.js";
 import Bullet from "./bullet.js";
 
-// TODO: meter animaciones de cada yokai (dos frames para el idle,
-// dos para disparar y dos para cuando muere)
+// cada yokai tiene animaciones de dos frames: idle, shoot y die (se crean en start.js)
 
 const MAX_UPGRADES = 5;     // veces que se puede mejorar un yokai
 const UPGRADE_MULT = 1.25;  // cada mejora multiplica el daño o la velocidad de disparo
@@ -16,6 +15,8 @@ const BAR_Y = -48;
 
 const ATTACK_TIMEOUT = 300;    // ms sin recibir daño para dar el ataque por terminado
 const REGEN_PER_SECOND = 20;   // vida que recupera por segundo
+
+const DIE_FADE_TIME = 400;     // ms que tarda en desaparecer al acabar la animación de morir
 
 // clase base de la que hereda cada tipo de yokai
 export default class Yokai extends Phaser.GameObjects.Container {
@@ -42,8 +43,10 @@ export default class Yokai extends Phaser.GameObjects.Container {
       .setOrigin(0.5)
       .setVisible(false);
 
-    // imagen y texto del yokai, se destruyen junto al contenedor
-    this.image = new Phaser.GameObjects.Image(scene, 0, 0, texture);  // guardada para hacerla temblar
+    // sprite animado y texto del yokai, se destruyen junto al contenedor
+    this.anim = texture;  // prefijo de sus animaciones: "yokai-fire" -> "yokai-fire-idle"...
+    this.image = new Phaser.GameObjects.Sprite(scene, 0, 0, texture + "-idle-0");  // guardada para hacerla temblar
+    this.image.play(this.anim + "-idle");
     this.add([this.image, this.cashback, this.levelText]);
     this.createHealthBar();
     scene.add.existing(this);
@@ -51,7 +54,13 @@ export default class Yokai extends Phaser.GameObjects.Container {
 
   // al colocarlo empieza a actuar cada delay ms
   start() {
-    this.timer = this.scene.time.addEvent({ delay: this.delay, loop: true, callback: () => { if (this.canShoot()) this.shoot(); } });  // CAMBIADO: solo dispara si puede
+    this.timer = this.scene.time.addEvent({ delay: this.delay, loop: true, callback: () => {
+      if (this.canShoot()) {  // CAMBIADO: solo dispara si puede
+        this.shoot();
+        this.image.play(this.anim + "-shoot");
+        this.image.chain(this.anim + "-idle");  // al acabar el disparo vuelve a respirar
+      }
+    } });
     this.once("destroy", () => this.timer.remove()); // el temporizador es de la escena
   }
 
@@ -96,7 +105,19 @@ export default class Yokai extends Phaser.GameObjects.Container {
   // muere y desaparece del mapa
   die() {
     this.stopShake();
+    this.playDeath();
     this.destroy();
+  }
+
+  // una copia del yokai hace la animación de morir y se desvanece.
+  // Es una copia para que el yokai de verdad deje libre la casilla al momento
+  playDeath() {
+    const corpse = this.scene.add.sprite(this.x, this.y, this.anim + "-die-0").setDepth(this.depth);
+    corpse.play(this.anim + "-die");
+    corpse.once(Phaser.Animations.Events.ANIMATION_COMPLETE, () => {
+      // corpse.scene y no this.scene: el yokai ya está destruido y no tiene escena
+      corpse.scene.tweens.add({ targets: corpse, alpha: 0, duration: DIE_FADE_TIME, onComplete: () => corpse.destroy() });
+    });
   }
 
   preUpdate(time, delta) {
@@ -204,7 +225,11 @@ export class FireYokai extends Yokai {
 
   constructor(scene, x, y) { super(scene, x, y, "yokai-fire", 100, 1500); }
 
-  shoot() { new Bullet(this.scene, this.x, this.y, 0xe4572e, BASE_DAMAGE * this.damageMult, "fire", true); }  // atraviesa a los enemigos
+  // atraviesa a los enemigos y los quema: el daño va por tandas
+  shoot() {
+    const bullet = new Bullet(this.scene, this.x, this.y, "bullet-fire", BASE_DAMAGE * this.damageMult, "fire", true);
+    bullet.effect = "burn";
+  }
 }
 
 // dispara planta
@@ -219,8 +244,11 @@ export class PlantYokai extends Yokai {
   // cada ROOT_EVERY disparos, la bala enraíza al enemigo
   shoot() {
     this.shots++;
-    const bullet = new Bullet(this.scene, this.x, this.y, 0x4caf50, BASE_DAMAGE * this.damageMult, "plant");
-    if (this.shots % ROOT_EVERY === 0) bullet.effect = "root";  
+    const bullet = new Bullet(this.scene, this.x, this.y, "bullet-plant", BASE_DAMAGE * this.damageMult, "plant");
+    if (this.shots % ROOT_EVERY === 0) {
+      bullet.effect = "root";
+      bullet.setTexture("bullet-root"); // la que enraíza se distingue: es una semilla con raíces
+    }
   }
 }
 
@@ -232,7 +260,7 @@ export class WaterYokai extends Yokai {
 
   // todas sus balas ralentizan al enemigo
   shoot() {
-    const bullet = new Bullet(this.scene, this.x, this.y, 0x3f88c5, BASE_DAMAGE * this.damageMult, "water");
+    const bullet = new Bullet(this.scene, this.x, this.y, "bullet-water", BASE_DAMAGE * this.damageMult, "water");
     bullet.effect = "slow";
   }
 }
