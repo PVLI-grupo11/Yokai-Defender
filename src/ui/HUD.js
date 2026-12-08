@@ -10,29 +10,26 @@ export default class HUD {
     this.upgradeMenu = null; // menú de mejoras abierto (o null)
 
     // barra superior
-    scene.add.text(60, 30, "Pausa", styles.button).setOrigin(0.5)
+    scene.add.text(50, 27, "Pausa", styles.hud_text).setOrigin(0.5)
       .setInteractive()
       .on("pointerdown", () => scene.openPause());
 
     // alegría
-    this.joyIcon = scene.add.circle(140, 30, 10, 0xffd23f).setStrokeStyle(1, 0xffffff); // icono de alegría
-    this.joy = scene.add.text(158, 30, "Alegría: " + scene.joy, styles.button).setOrigin(0, 0.5);
-    this.joyGain = scene.add.text(0, 30, "", styles.yokai_slot).setOrigin(0, 0.5);
+    this.joyIcon = scene.add.circle(125, 27, 8, 0xffd23f).setStrokeStyle(1, 0xffffff); // icono de alegría
+    this.joy = scene.add.text(140, 27, "Alegría: " + scene.joy, styles.hud_text).setOrigin(0, 0.5);
+    this.joyGain = scene.add.text(0, 27, "", styles.hud_gain).setOrigin(0, 0.5);
 
     // indicador oleada (pegado a la derecha: origen 1 = el texto crece hacia la izquierda)
-    this.waveText = scene.add.text(780, 30, "", styles.button).setOrigin(1, 0.5);
-
-    // templo
-    scene.add.rectangle(10, 80, 140, 520).setOrigin(0).setStrokeStyle(1, 0xffffff);
+    this.waveText = scene.add.text(770, 27, "", styles.hud_text).setOrigin(1, 0.5);
 
     // selector de yokais
-    this.joySlot = this.addSlot(JoyYokai, 100);
-    this.fireSlot = this.addSlot(FireYokai, 195);
-    this.plantSlot = this.addSlot(PlantYokai, 290);
-    this.waterSlot = this.addSlot(WaterYokai, 385);
+    this.joySlot = this.addSlot(JoyYokai, 76);
+    this.fireSlot = this.addSlot(FireYokai, 181);
+    this.plantSlot = this.addSlot(PlantYokai, 287);
+    this.waterSlot = this.addSlot(WaterYokai, 392);
 
     // botón de borrar
-    this.eraseButton = scene.add.text(80, 520, "Borrar", styles.button).setOrigin(0.5)
+    this.eraseButton = scene.add.text(75, 534, "Borrar", styles.button).setOrigin(0.5)
       .setInteractive()
       .on("pointerdown", () => this.toggleErase());
 
@@ -41,16 +38,16 @@ export default class HUD {
   }
 
   addSlot(YokaiType, y) {
-    // TODO: centralizar el estilo del borde del slot
-    const slot = this.scene.add.rectangle(25, y, 110, 85).setOrigin(0)
-      .setStrokeStyle(1, 0xffffff)
+    // son invisibles
+    const slot = this.scene.add.rectangle(23, y, 104, 92).setOrigin(0)
+      .setRounded(20) // para que coincida con el redondeado que viene de parte del fondo
       .setInteractive();
 
     // yokai de muestra (el mismo que se pondrá en el tablero, pero sin empezar a actuar)
-    const icon = new YokaiType(this.scene, 80, y + 32);
+    const icon = new YokaiType(this.scene, 75, y + 36);
 
     // precio
-    const costText = this.scene.add.text(80, y + 72, String(YokaiType.cost), styles.yokai_slot).setOrigin(0.5);
+    const costText = this.scene.add.text(75, y + 78, String(YokaiType.cost), styles.yokai_slot).setOrigin(0.5);
     const option = { slot, icon, costText, YokaiType };
 
     slot.on("pointerdown", () => this.select(option));
@@ -229,7 +226,7 @@ export default class HUD {
   // quita la selección actual
   clearSelection() {
     this.closeUpgradeMenu();
-    if (this.selected) this.selected.slot.setStrokeStyle(1, 0xffffff);
+    if (this.selected) this.selected.slot.setStrokeStyle();
     this.selected = null;
     this.setEraseMode(false);
   }

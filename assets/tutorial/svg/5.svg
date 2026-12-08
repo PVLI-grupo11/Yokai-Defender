@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="680"
+   height="490"
+   viewBox="0 0 680 490"
+   version="1.1"
+   id="svg6"
+   sodipodi:docname="5.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview6"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.8489796"
+     inkscape:cx="323.42163"
+     inkscape:cy="362.90287"
+     inkscape:current-layer="svg6" />
+  <defs
+     id="defs1">
+    <pattern
+       id="tilesH"
+       width="150"
+       height="12"
+       patternUnits="userSpaceOnUse">
+      <path
+         d="M0 11h150"
+         stroke="#000000"
+         stroke-opacity=".3"
+         stroke-width="2"
+         id="path3-9" />
+    </pattern>
+    <pattern
+       id="tilesV"
+       width="12"
+       height="80"
+       patternUnits="userSpaceOnUse">
+      <path
+         d="M11 0v80"
+         stroke="#000000"
+         stroke-opacity=".3"
+         stroke-width="2"
+         id="path4" />
+    </pattern>
+    <pattern
+       xlink:href="#grass"
+       id="pattern62"
+       patternTransform="matrix(0.71921063,0,0,0.64839628,20.139084,-17.12085)"
+       x="160"
+       y="80"
+       preserveAspectRatio="none" />
+    <pattern
+       id="grass"
+       x="160"
+       y="80"
+       width="140"
+       height="208"
+       patternUnits="userSpaceOnUse">
+      <rect
+         width="140"
+         height="208"
+         fill="#4b9e52"
+         id="rect1-4" />
+      <path
+         d="M70 0h70v104H70zM0 104h70v104H0z"
+         fill="#000000"
+         opacity=".08"
+         id="path1" />
+      <path
+         d="M18 72q2-7 4 0M23 72q2-6 4 0M48 30q2-7 4 0M53 30q2-6 4 0M88 72q2-7 4 0M93 72q2-6 4 0M118 30q2-7 4 0M123 30q2-6 4 0M18 176q2-7 4 0M23 176q2-6 4 0M48 134q2-7 4 0M53 134q2-6 4 0M88 176q2-7 4 0M93 176q2-6 4 0M118 134q2-7 4 0M123 134q2-6 4 0"
+         fill="none"
+         stroke="#3f8f4a"
+         stroke-width="2"
+         stroke-linecap="round"
+         id="path2-8" />
+    </pattern>
+  </defs>
+  <rect
+     x="1.5"
+     y="1.5"
+     width="677"
+     height="487"
+     rx="16"
+     fill="#140a1c"
+     fill-opacity="0.8"
+     stroke="#e8c170"
+     stroke-width="3"
+     id="rect1" />
+  <g
+     id="g7"
+     transform="matrix(0.88433935,0,0,0.88416561,39.432253,8.3847671)"
+     style="stroke-width:1.1309">
+    <rect
+       x="137.19852"
+       y="34.628544"
+       width="450.92221"
+       height="335.92493"
+       fill="url(#grass)"
+       id="rect3"
+       style="mix-blend-mode:normal;fill:url(#pattern62);stroke-width:1.1309"
+       ry="42.388237"
+       rx="44.974625" />
+    <g
+       id="g14"
+       transform="matrix(0.6139639,0,0,0.64530283,95.119901,-16.628224)"
+       style="stroke-width:1.79668">
+      <path
+         d="m 0,80 75,75 V 525 L 0,600 Z"
+         fill="#8a2a24"
+         id="path5"
+         style="stroke-width:1.79668" />
+      <path
+         d="m 150,80 -75,75 v 370 l 75,75 z"
+         fill="#6e1f1c"
+         id="path6"
+         style="stroke-width:1.79668" />
+      <path
+         d="M 0,80 H 150 L 75,155 Z M 0,600 H 150 L 75,525 Z"
+         fill="#7c241f"
+         id="path7"
+         style="stroke-width:1.79668" />
+      <path
+         d="m 0,80 75,75 V 525 L 0,600 Z m 150,0 -75,75 v 370 l 75,75 z"
+         fill="url(#tilesH)"
+         id="path8"
+         style="stroke-width:1.79668" />
+      <path
+         d="M 0,80 H 150 L 75,155 Z M 0,600 H 150 L 75,525 Z"
+         fill="url(#tilesV)"
+         id="path9"
+         style="stroke-width:1.79668" />
+      <path
+         d="m 2,82 73,73 M 148,82 73,157 M 0,600 75,525 M 147.01987,596.08237 75,525"
+         stroke="#3a0d10"
+         stroke-width="7.18675"
+         id="path10" />
+      <path
+         d="M 75,155 V 525"
+         stroke="#3a0d10"
+         stroke-width="14.3734"
+         id="path11" />
+      <path
+         d="M 75,155 V 525"
+         stroke="#a53a30"
+         stroke-width="5.39003"
+         id="path12" />
+      <circle
+         cx="75"
+         cy="155"
+         r="7"
+         fill="#e8c170"
+         stroke="#3a0d10"
+         stroke-width="3.59334"
+         id="circle12" />
+      <circle
+         cx="75"
+         cy="525"
+         r="7"
+         fill="#e8c170"
+         stroke="#3a0d10"
+         stroke-width="3.59334"
+         id="circle13" />
+      <rect
+         x="2"
+         y="82"
+         width="146"
+         height="516"
+         fill="none"
+         stroke="#3a0d10"
+         stroke-width="7.18675"
+         id="rect13" />
+    </g>
+  </g>
+  <image
+     x="206.57239"
+     y="168.41875"
+     width="38.910931"
+     height="38.903286"
+     href="../../sprites/yokais/fire_yokai.svg"
+     xlink:href="../../sprites/yokais/fire_yokai.svg"
+     id="image1"
+     style="stroke-width:1.1309" />
+  <ellipse
+     cx="290.58463"
+     cy="191.40706"
+     fill="#e4572e"
+     stroke="#140a1c"
+     stroke-width="2"
+     id="circle1"
+     rx="6.1903753"
+     ry="6.1891594" />
+  <ellipse
+     cx="361.33179"
+     cy="191.40706"
+     fill="#e4572e"
+     stroke="#140a1c"
+     stroke-width="2"
+     id="circle2"
+     rx="6.1903753"
+     ry="6.1891594" />
+  <image
+     x="429.06897"
+     y="163.65979"
+     width="38.026592"
+     height="46.860779"
+     href="../../sprites/enemies/plant_enemy.svg"
+     xlink:href="../../sprites/enemies/plant_enemy.svg"
+     id="image4"
+     style="stroke-width:1.1309" />
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:53.3333px;line-height:1.25;font-family:'Shippori Mincho', serif;-inkscape-font-specification:'Shippori Mincho, serif Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;inline-size:1916.98;fill:#fff4dc;fill-opacity:1;stroke-width:3.21795"
+     x="-336.40176"
+     y="339.64679"
+     id="text7"
+     transform="matrix(0.31075641,0,0,0.31075641,162.65701,277.5096)"><tspan
+       x="-336.40176"
+       y="339.64679"
+       id="tspan8"><tspan
+         dx="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.00010299683"
+         style="stroke-width:9.8091"
+         id="tspan7">Cada enemigo es de un tipo y cada yokai puede tener más o menos </tspan></tspan><tspan
+       x="-336.40176"
+       y="406.31341"
+       id="tspan12"><tspan
+         dx="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.00010299683 0 0 0 0 0.00010299683 0 0 0 -0.00010299683"
+         style="stroke-width:9.8091"
+         id="tspan11">ventaja contra cada tipo de enemigo, ¡tenlo muy en cuenta!
+</tspan></tspan><tspan
+       x="-336.40176"
+       y="472.98003"
+       id="tspan14"><tspan
+         style="stroke-width:9.8091"
+         id="tspan13">
+</tspan></tspan><tspan
+       x="-336.40176"
+       y="539.64666"
+       id="tspan16"><tspan
+         dx="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.00010490417"
+         style="font-size:44.7076px;stroke-width:9.8091"
+         id="tspan15">Puedes encontrar información específica de cada yokai o enemigo en la Enciclopedia.</tspan></tspan></text>
+</svg>

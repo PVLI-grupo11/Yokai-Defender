@@ -4,8 +4,8 @@ import WaveManager from "../logic/waveManager.js";
 
 // carriles (5x9) TODO: meter a una clase tablero?
 const ROWS = 5, COLS = 9;
-const WIDTH = 70, HEIGHT = 104;
-const GRID_X = 160, GRID_Y = 80;
+const WIDTH = 72, HEIGHT = 104;
+const GRID_X = 150, GRID_Y = 80;
 
 const EAT_DAMAGE = 20; // vida que quita un enemigo por segundo
 
@@ -18,6 +18,7 @@ export default class Level extends Phaser.Scene {
   // data.endless, true para jugar el modo infinito
   init(data) {
     this.endless = data.endless === true;
+    this.tutorial = data.tutorial === true;
   }
 
   // las imágenes ya las ha cargado el menú principal (start.js)
@@ -45,18 +46,12 @@ export default class Level extends Phaser.Scene {
     // matriz de casillas
     this.grid = [];
 
-    // dibujamos la grid
+    // creamos la grid
     for (let row = 0; row < ROWS; row++) {
       this.grid[row] = [];
 
-      for (let col = 0; col < COLS; col++) {
+      for (let col = 0; col < COLS; col++) 
         this.grid[row][col] = null;
-
-        // TODO: centralizar el estilo del tablero
-        this.add.rectangle(GRID_X + col * WIDTH, GRID_Y + row * HEIGHT, WIDTH - 4, HEIGHT)
-          .setOrigin(0)
-          .setStrokeStyle(1, 0xffffff);
-      }
     }
 
     // creamos el HUD con la alegría inicial de la escena
@@ -70,8 +65,11 @@ export default class Level extends Phaser.Scene {
       callback: () => this.addJoy(configs.JOY_VALUE)
     });
 
-    // oleadas de enemigos (necesita el HUD ya creado)
-    this.waves = new WaveManager(this);
+    // si estamos en tutorial se inicia simultaneamente la escena tutorial (por encima de level)
+    if (this.tutorial) this.scene.launch("tutorial");
+    
+    // si no pues se inicia el wavemanager
+    else this.waves = new WaveManager(this);
 
     // con Escape también se pausa
     this.input.keyboard.on("keydown-ESC", () => this.openPause());
@@ -81,7 +79,7 @@ export default class Level extends Phaser.Scene {
   openPause() {
     if (this.gameOver) return; // durante el zoom de la derrota no se puede pausar
     this.scene.pause();        // se para todo: update, enemigos, disparos, alegría...
-    this.scene.launch("pause", { endless: this.endless }); // launch abre la escena sin cerrar esta
+    this.scene.launch("pause", { endless: this.endless, tutorial: this.tutorial }); // launch abre la escena sin cerrar esta
   }
 
   // se han pasado todas las oleadas: el nivel se para y sale la pantalla de victoria encima,
@@ -101,7 +99,7 @@ export default class Level extends Phaser.Scene {
   update(time, delta) {
     if (this.gameOver) return; // la partida ya ha acabado, solo queda el zoom
 
-    this.waves.update(delta);
+    if (!this.tutorial) this.waves.update(delta);
 
     // si algún enemigo llega al templo, se pierde
     const enemies = this.enemies.getChildren();
@@ -124,7 +122,9 @@ export default class Level extends Phaser.Scene {
     camera.pan(enemy.x, enemy.y, LOSE_ZOOM_TIME, "Sine.easeInOut");
     camera.zoomTo(LOSE_ZOOM, LOSE_ZOOM_TIME, "Sine.easeInOut", false, (cam, progress) => {
       // progress va de 0 a 1; cuando llega a 1 el zoom ha terminado
-      if (progress === 1) this.scene.start("result", { win: false, endless: this.endless, wave: this.waves.wave });
+      // reiniciamos la escena si estamos en tutorial, si no a result
+      if (progress === 1 && this.tutorial) this.scene.restart({ tutorial: true });
+      else if (progress === 1) this.scene.start("result", { win: false, endless: this.endless, wave: this.waves.wave });
     });
   }
 

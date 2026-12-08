@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="680"
+   height="490"
+   viewBox="0 0 680 490"
+   version="1.1"
+   id="svg6"
+   sodipodi:docname="1.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview6"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.8489796"
+     inkscape:cx="281.2362"
+     inkscape:cy="243.91832"
+     inkscape:current-layer="svg6" />
+  <defs
+     id="defs1">
+    <filter
+       id="shadow"
+       x="-0.019805896"
+       y="-0.10548524"
+       width="1.0396118"
+       height="1.2109705">
+      <feDropShadow
+         dx="3"
+         dy="4"
+         stdDeviation="3"
+         flood-color="#000000" />
+    </filter>
+    <clipPath
+       id="round">
+      <circle
+         cx="0"
+         cy="0"
+         r="62"
+         id="circle1" />
+    </clipPath>
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#grass"
+       id="pattern62"
+       patternTransform="matrix(0.72199395,0,0,0.591688,58.115873,239.27454)"
+       x="160"
+       y="80"
+       preserveAspectRatio="none" />
+    <pattern
+       id="grass"
+       x="160"
+       y="80"
+       width="140"
+       height="208"
+       patternUnits="userSpaceOnUse"
+       inkscape:label="grass">
+      <rect
+         width="140"
+         height="208"
+         fill="#4b9e52"
+         id="rect1-4" />
+      <path
+         d="M70 0h70v104H70zM0 104h70v104H0z"
+         fill="#000000"
+         opacity=".08"
+         id="path1" />
+      <path
+         d="M18 72q2-7 4 0M23 72q2-6 4 0M48 30q2-7 4 0M53 30q2-6 4 0M88 72q2-7 4 0M93 72q2-6 4 0M118 30q2-7 4 0M123 30q2-6 4 0M18 176q2-7 4 0M23 176q2-6 4 0M48 134q2-7 4 0M53 134q2-6 4 0M88 176q2-7 4 0M93 176q2-6 4 0M118 134q2-7 4 0M123 134q2-6 4 0"
+         fill="none"
+         stroke="#3f8f4a"
+         stroke-width="2"
+         stroke-linecap="round"
+         id="path2-8" />
+    </pattern>
+    <pattern
+       id="tilesH"
+       width="150"
+       height="12"
+       patternUnits="userSpaceOnUse">
+      <path
+         d="M0 11h150"
+         stroke="#000000"
+         stroke-opacity=".3"
+         stroke-width="2"
+         id="path3-9" />
+    </pattern>
+    <pattern
+       id="tilesV"
+       width="12"
+       height="80"
+       patternUnits="userSpaceOnUse">
+      <path
+         d="M11 0v80"
+         stroke="#000000"
+         stroke-opacity=".3"
+         stroke-width="2"
+         id="path4" />
+    </pattern>
+  </defs>
+  <rect
+     x="1.5"
+     y="1.5"
+     width="677"
+     height="487"
+     rx="16"
+     fill="#140a1c"
+     fill-opacity="0.8"
+     stroke="#e8c170"
+     stroke-width="3"
+     id="rect1" />
+  <rect
+     x="71.724052"
+     y="226.19632"
+     width="554.50867"
+     height="182.82753"
+     fill="url(#grass)"
+     id="rect3"
+     style="mix-blend-mode:normal;fill:url(#pattern62);stroke-width:1"
+     ry="25.240435" />
+  <ellipse
+     cx="401.40479"
+     cy="316.74594"
+     fill="#ffd23f"
+     stroke="#ffffff"
+     stroke-width="1.99999"
+     id="circle3"
+     rx="20.021214"
+     ry="20.082909" />
+  <text
+     x="398.63943"
+     y="282.72556"
+     font-family="'Shippori Mincho', serif"
+     font-size="16.9671px"
+     font-weight="800"
+     text-anchor="middle"
+     fill="#3a0d10"
+     id="text3"
+     style="fill:#ffd23f;fill-opacity:1;stroke-width:0.999997"
+     transform="scale(0.99846277,1.0015396)">+25</text>
+  <image
+     x="281.13007"
+     y="272.64041"
+     width="85.948631"
+     height="85.948631"
+     href="../../sprites/yokais/joy_yokai.svg"
+     xlink:href="../../sprites/yokais/joy_yokai.svg"
+     id="image4"
+     style="stroke-width:1.04714" />
+  <text
+     x="342.74359"
+     y="208.89854"
+     font-family="'Shippori Mincho', serif"
+     font-size="21.1111px"
+     font-weight="700"
+     text-anchor="middle"
+     fill="#ffd23f"
+     id="text5"
+     style="stroke-width:1">Yokai de alegría</text>
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:15.2393px;line-height:1.25;font-family:'Shippori Mincho', serif;-inkscape-font-specification:'Shippori Mincho, serif Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;inline-size:418.993;display:inline;fill:#fff4dc;fill-opacity:1;stroke-width:0.752189"
+     x="-189.80901"
+     y="460.63077"
+     id="text7"
+     transform="matrix(1.3294532,0,0,1.3294532,326.66903,-543.68679)"><tspan
+       x="-189.80901"
+       y="460.63077"
+       id="tspan6">Cada cierto tiempo obtendrás +25 de alegría generada </tspan><tspan
+       x="-189.80901"
+       y="479.67991"
+       id="tspan7">por el templo, puedes aumentar tu producción de </tspan><tspan
+       x="-189.80901"
+       y="498.72904"
+       id="tspan8">alegría colocando yokais de alegría (cuyo único </tspan><tspan
+       x="-189.80901"
+       y="517.77817"
+       id="tspan9">propósito es ese) para generar +25 por cada yokai en el </tspan><tspan
+       x="-189.80901"
+       y="536.82728"
+       id="tspan10">campo.</tspan></text>
+</svg>
