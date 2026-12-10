@@ -11,6 +11,7 @@ const FLASH_TIME = 80; //ms que el enemigo se queda en blanco al recibir daño
 const ROOT_TIME = 3000; //ms que se queda parado al enraizarlo
 const SLOW_TIME = 3000; //ms que dura la ralentización
 const SLOW_MULT = 0.75; ///multiplicador por la velocidad
+const SLOW_TINT = 0x3a7bd5; //color del enemigo ralentizado
 
 const BURN_TICKS = 3;       //tandas en las que se reparte el daño de la quemadura
 const BURN_TICK_TIME = 1000; //ms entre tandas
@@ -43,6 +44,7 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
     this.slowTimer = null;    //temporizador de la ralentizacio
     this.element = type;      //fire, water o plant (para saber cuanto daño le hace cada bala)
     this.flashTimer = null;   //temporizador del parpadeo
+    this.flashing = false;    //true durante el parpadeo blanco
     this.burnTimer = null;    //temporizador de la quemadura
     this.burnLeft = 0;        //daño de quemadura que falta por hacer
 
@@ -137,8 +139,10 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
     this.slowTimer = this.scene.time.delayedCall(SLOW_TIME, () => {
       this.slowTimer = null;
       this.updateSpeed();
+      this.updateTint();
     });
     this.updateSpeed();
+    this.updateTint(); 
   }
 
   // se quema: recibe el daño en BURN_TICKS tandas, una cada BURN_TICK_TIME.
@@ -248,12 +252,23 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
 
   // el sprite se pone completamente blanco un instante
   flash() {
-    this.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+    this.flashing = true;
+    this.updateTint();
 
     if (this.flashTimer) this.flashTimer.remove();  // si ya estaba parpadeando, reinicia el tiempo
     this.flashTimer = this.scene.time.delayedCall(FLASH_TIME, () => {
-      if (this.active) this.clearTint();
+     this.flashing = false;
+    this.updateTint();
     });
+  }
+
+   // decide el color del sprite según su estado, por orden de prioridad
+  updateTint() {
+    if (!this.active) return;  // ha muerto antes de que acabe el efecto
+
+    if (this.flashing) this.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);           //golpe: blanco
+    else if (this.slowTimer) this.setTint(SLOW_TINT).setTintMode(Phaser.TintModes.SCREEN);  //ralentizado: azul
+    else this.clearTint();                                                                   //normal
   }
 
     // -----------temblor-----------------------------------------------------------------------------------------------
