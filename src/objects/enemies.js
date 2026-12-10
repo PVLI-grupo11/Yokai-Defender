@@ -167,7 +167,6 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
 
     this.burnTimer = this.scene.time.addEvent({ delay: BURN_TICK_TIME, loop: true, callback: () => this.burnTick() });
     this.updateTint();   //se pone rojo
-    this.burnTick(); // la primera tanda cae nada más tocarle
   }
 
   // una tanda de la quemadura

@@ -1,4 +1,5 @@
 const BULLET_SPEED = 300;
+const BURN_IMPACT = 0.2;  //parte del daño que hace la bala de fuego al impactar (además de la quemadura)
 const HITBOX = 12; // tamaño de la caja de choque, más pequeña que el dibujo (24x24)
 
 // clase de la bala
@@ -23,7 +24,10 @@ export default class Bullet extends Phaser.GameObjects.Image {
 
   hit(enemy) { //depende del tipo de bala funciona de una manera u otra
     if (this.active && (!this.atraviesa || !this.hitEnemies.includes(enemy))) {
-      if (this.effect === "burn") enemy.burn(this.damage, this.element); // el mismo daño, pero repartido en tandas
+      if (this.effect === "burn") {
+        enemy.damage(this.damage * BURN_IMPACT, this.element);  // golpe directo reducido
+        enemy.burn(this.damage, this.element);                  // y además la quemadura completa, por tandas
+      }
       else enemy.damage(this.damage, this.element);
       this.scene.sound.play("hit"); // solo el impacto: las tandas de la quemadura no suenan
       if (this.effect === "root") enemy.root();
