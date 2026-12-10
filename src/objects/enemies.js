@@ -24,6 +24,11 @@ const FLY_JUMP = -350;     // velocidad hacia arriba del salto (negativa = hacia
 const FLY_SPIN = 500;      // grados por segundo que gira
 const FLY_TIME = 1200;     // ms que tarda en desaparecer
 
+// color del número de daño según la efectividad
+const EFFECTIVE_COLOR = "#ff2600"; // efectivo: naranja intenso
+const NEUTRAL_COLOR = "#ffffff";   // neutral: blanco
+const WEAK_COLOR = "#4da6ff";      // poco efectivo: azul
+
 //lo que multiplica cada cosa
 const DAMAGEPELEMENT = {
   fire:  { fire: 1,   plant: 1.5, water: 0.5 }, 
@@ -79,18 +84,19 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
   damage(damage, element) {
     if (!this.active) return; //ya estaba muerto
 
-    damage *= DAMAGEPELEMENT[element][this.element];
+    const mult = DAMAGEPELEMENT[element][this.element];
+    damage *= mult;  
     this.health -= damage;
-    this.onDamaged(damage);   //feedback visual
+    this.onDamaged(damage, mult);   //feedback visual
 
 
     if (this.health <= 0) this.die();
   }
 
   //todo el feedback visual al recibir daño
-  onDamaged(damage) {
+  onDamaged(damage, mult) {
     this.updateHealthBar();
-    this.showDamageNumber(damage);
+    this.showDamageNumber(damage, mult);
     this.flash();
     this.shake();
   }
@@ -236,13 +242,14 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
    // -----------numero de daño-----------------------------------------------------------------------------------------------
 
   // número que sube y desaparece al recibir daño
-  showDamageNumber(damage) {
+  showDamageNumber(damage, mult) {
     const x = this.x + Phaser.Math.Between(-12, 12);  // un poco de variación para que no se solapen
     const y = this.y - this.displayHeight / 2 - 20;   // por encima de la barra
 
     const text = this.scene.add.text(x, y, String(Math.round(damage)), styles.damage_text)
       .setOrigin(0.5)
-      .setDepth(20);
+      .setDepth(20)
+      .setColor(this.effectColor(mult)); //color según la efectividad
 
     this.scene.tweens.add({
       targets: text,
@@ -252,6 +259,13 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
       ease: "Cubic.easeOut",
       onComplete: () => text.destroy()
     });
+  }
+
+  //color del número de daño según el multiplicador de elementos
+  effectColor(mult) {
+    if (mult > 1) return EFFECTIVE_COLOR;  // efectivo
+    if (mult < 1) return WEAK_COLOR;       // poco efectivo
+    return NEUTRAL_COLOR;                  // neutral
   }
 
    // -----------parpadeo-----------------------------------------------------------------------------------------------
