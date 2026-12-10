@@ -12,7 +12,7 @@ export default class HUD {
     // barra superior
     scene.add.text(50, 27, "Pausa", styles.hud_text).setOrigin(0.5)
       .setInteractive()
-      .on("pointerdown", () => scene.openPause());
+      .on("pointerdown", () => { scene.sound.play("click"); scene.openPause(); });
 
     // alegría
     this.joyIcon = scene.add.circle(125, 27, 8, 0xffd23f).setStrokeStyle(1, 0xffffff); // icono de alegría
@@ -31,7 +31,7 @@ export default class HUD {
     // botón de borrar
     this.eraseButton = scene.add.text(75, 534, "Borrar", styles.button).setOrigin(0.5)
       .setInteractive()
-      .on("pointerdown", () => this.toggleErase());
+      .on("pointerdown", () => { scene.sound.play("click"); this.toggleErase(); });
 
     this.refresh();
     scene.input.on("pointerdown", this.onBoardClick, this);
@@ -50,7 +50,7 @@ export default class HUD {
     const costText = this.scene.add.text(75, y + 78, String(YokaiType.cost), styles.yokai_slot).setOrigin(0.5);
     const option = { slot, icon, costText, YokaiType };
 
-    slot.on("pointerdown", () => this.select(option));
+    slot.on("pointerdown", () => { this.scene.sound.play("click"); this.select(option); });
     return option;
   }
 
@@ -178,23 +178,44 @@ export default class HUD {
     if (branches.length === 0) return; // ya está al máximo
 
     // a la derecha del yokai, o a la izquierda si no cabe
-    let x = yokai.x + 40;
-    if (x + 130 > this.scene.scale.width) x = yokai.x - 170;
-    this.upgradeMenu = this.scene.add.container(x, yokai.y - 30).setDepth(30);
+    const width = 115; // botón + texto
+    let x = yokai.x + 34;
+    if (x + width > this.scene.scale.width) x = yokai.x - 34 - width;
+    this.upgradeMenu = this.scene.add.container(x, yokai.y - 22).setDepth(30);
+
+    const cost = yokai.upgradeCost();
+    const canPay = this.scene.joy >= cost;
 
     for (let i = 0; i < branches.length; i++) {
       const branch = branches[i];
+      const y = i * 46;
       let label = "Daño x1.25";
-      if (branch === "speed") label = "Velocidad x1.25";
+      if (branch === "speed") label = "Vel x1.25";
 
-      const button = this.scene.add.rectangle(0, i * 34, 130, 30, 0x140a1c, 0.9).setOrigin(0)
-        .setStrokeStyle(2, 0xe8c170)
-        .setInteractive();
-      const text = this.scene.add.text(65, i * 34 + 15, label + "\n" + yokai.upgradeCost(), styles.upgrade_text)
-        .setOrigin(0.5);
+      // botón redondo de color con borde dorado (el de los botones del juego) para que el icono resalte sobre la hierba
+      let color = 0x9e2a2b;                  // rojo para el daño
+      if (branch === "speed") color = 0x3f88c5; // azul para la velocidad
+      if (!canPay) color = 0x555555;
+      const button = this.scene.add.circle(20, y, 21, color).setStrokeStyle(3, 0xe8c170).setInteractive({ useHandCursor: true });
+      // icono: rayo para la velocidad y espada para el daño (las imágenes son de 512 px, se reducen a 28 para caber en el círculo)
+      const icon = this.scene.add.image(20, y, "upgrade-" + branch).setDisplaySize(28, 28);
+      const scale = icon.scale; // tamaño normal, para volver a él al quitar el ratón
+      const name = this.scene.add.text(44, y - 9, label, styles.upgrade_text).setOrigin(0, 0.5);
+      // precio en alegría, con la misma moneda amarilla que el contador de arriba
+      const coin = this.scene.add.circle(50, y + 9, 5, 0xffd23f).setStrokeStyle(1, 0xffffff);
+      const price = this.scene.add.text(59, y + 9, String(cost), styles.upgrade_text).setOrigin(0, 0.5).setColor("#ffd23f");
 
-      button.on("pointerdown", () => this.buyUpgrade(yokai, branch));
-      this.upgradeMenu.add([button, text]);
+      // si no llega la alegría, sale en gris (se puede pulsar igual: avisa de que falta alegría)
+      if (!canPay) {
+        icon.setTint(0x777777);
+        price.setColor("#aaaaaa");
+      }
+
+      // al pasar el ratón crecen el botón y el icono
+      button.on("pointerover", () => { button.setScale(1.1); icon.setScale(scale * 1.1); });
+      button.on("pointerout", () => { button.setScale(1); icon.setScale(scale); });
+      button.on("pointerdown", () => { this.scene.sound.play("click"); this.buyUpgrade(yokai, branch); });
+      this.upgradeMenu.add([button, icon, name, coin, price]);
     }
   }
 

@@ -18,12 +18,14 @@ export default class Bullet extends Phaser.GameObjects.Image {
     scene.bullets.add(this);
     this.body.setSize(HITBOX, HITBOX);
     this.body.setVelocityX(BULLET_SPEED);
+    scene.sound.play("shoot");
   }
 
   hit(enemy) { //depende del tipo de bala funciona de una manera u otra
     if (this.active && (!this.atraviesa || !this.hitEnemies.includes(enemy))) {
       if (this.effect === "burn") enemy.burn(this.damage, this.element); // el mismo daño, pero repartido en tandas
       else enemy.damage(this.damage, this.element);
+      this.scene.sound.play("hit"); // solo el impacto: las tandas de la quemadura no suenan
       if (this.effect === "root") enemy.root();
       else if (this.effect === "slow") enemy.slow();
       if (this.atraviesa) this.hitEnemies.push(enemy);

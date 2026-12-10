@@ -168,6 +168,7 @@ export default class Level extends Phaser.Scene {
       this.grid[row][col] = yokai;
       yokai.once("destroy", () => { this.grid[row][col] = null; });
       yokai.start();
+      this.sound.play("place");
     }
     return canPlace;
   }

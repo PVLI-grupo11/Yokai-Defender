@@ -19,7 +19,10 @@ export default class Button {
 
     this.box.on("pointerover", () => { if (!this.selected) this.box.setFillStyle(HOVER_COLOR); });
     this.box.on("pointerout", () => { if (!this.selected) this.box.setFillStyle(COLOR); });
-    this.box.on("pointerdown", onClick);
+    this.box.on("pointerdown", () => {
+      scene.sound.play("click");
+      onClick();
+    });
   }
 
   setSelected(selected) {

@@ -17,7 +17,7 @@ export const styles = {
   cashback_text: { fontFamily: MenuScene.FONT, fontSize: "16px", align: "center", color: "#ffd23f" }, // texto que muestra el cashback
   yokai_slot: { fontFamily: MenuScene.FONT, fontSize: "16px", align: "center" }, // precio en el selector de yokais
   level_text: { fontFamily: MenuScene.FONT, fontSize: "16px", align: "center" }, // nivel de mejora debajo del yokai
-  upgrade_text: { fontFamily: MenuScene.FONT, fontSize: "12px", align: "center" }, // botones del menú de mejoras
+  upgrade_text: { fontFamily: MenuScene.FONT, fontSize: "14px", stroke: "#000000", strokeThickness: 3 }, // texto junto a los iconos de mejora (con borde para leerse sobre la hierba)
   damage_text: { fontFamily: MenuScene.FONT, fontSize: "18px", color: "#ee0505", stroke: "#000000", strokeThickness: 3 }, //número de daño que recibe un enemigo
 };
 

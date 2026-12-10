@@ -1,6 +1,8 @@
 import Button from "../ui/button.js";
 import MenuScene from "./menuScene.js";
 
+const MUSIC_VOLUME = 0.03; // de 0 a 1. El volumen de los efectos ya viene puesto en sus archivos
+
 const YOKAI_TYPES = ["joy", "fire", "plant", "water"];
 
 // animaciones de los yokais: frames por segundo y repeticiones (-1 = sin parar)
@@ -42,6 +44,17 @@ export default class Start extends MenuScene {
     this.load.svg("bullet-plant", "assets/sprites/bullets/plant.svg");
     this.load.svg("bullet-root", "assets/sprites/bullets/root.svg");
 
+    // iconos del menú de mejoras
+    this.load.image("upgrade-speed", "assets/sprites/ui/upgrade_speed.png");
+    this.load.image("upgrade-damage", "assets/sprites/ui/upgrade_damage.png");
+
+    // Sonidos (hechos con código, sin copyright)
+    this.load.audio("click", "assets/sounds/click.mp3");
+    this.load.audio("place", "assets/sounds/place.mp3");
+    this.load.audio("shoot", "assets/sounds/shoot.mp3");
+    this.load.audio("hit", "assets/sounds/hit.mp3");
+    this.load.audio("music", ["assets/sounds/music.ogg", "assets/sounds/music.mp3"]); // el mp3 solo si no va el ogg: deja un silencio al repetirse
+
     // Enemigos
     this.load.svg("enemy-fire", "assets/sprites/enemies/fire_enemy.svg");
     this.load.svg("enemy-water", "assets/sprites/enemies/water_enemy.svg");
@@ -50,6 +63,7 @@ export default class Start extends MenuScene {
 
   create() {
     this.createYokaiAnims();
+    if (!this.sound.get("music")) this.sound.add("music", { loop: true, volume: MUSIC_VOLUME }).play(); // solo la primera vez que se abre el menú
     this.addBackground();
 
     const title = this.addTitle(150, "Yokai Defender", 64);
