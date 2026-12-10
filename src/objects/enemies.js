@@ -12,6 +12,8 @@ const ROOT_TIME = 3000; //ms que se queda parado al enraizarlo
 const SLOW_TIME = 3000; //ms que dura la ralentización
 const SLOW_MULT = 0.75; ///multiplicador por la velocidad
 const SLOW_TINT = 0x3a7bd5; //color del enemigo ralentizado
+const ROOT_TINT = 0x3fae3f; //color del enemigo enraizado
+const BURN_TINT = 0xd8452b; //color del enemigo quemándose
 
 const BURN_TICKS = 3;       //tandas en las que se reparte el daño de la quemadura
 const BURN_TICK_TIME = 1000; //ms entre tandas
@@ -127,8 +129,10 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
     this.rootTimer = this.scene.time.delayedCall(ROOT_TIME, () => {
       this.rootTimer = null;
       this.updateSpeed();
+      this.updateTint();   //se le quita el verde
     });
     this.updateSpeed();
+    this.updateTint();   //se le pone el verde
   }
 
   // va más lento el tiempo puesto en SLOW_TIME
@@ -156,6 +160,7 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
     if (this.burnTimer) return;
 
     this.burnTimer = this.scene.time.addEvent({ delay: BURN_TICK_TIME, loop: true, callback: () => this.burnTick() });
+    this.updateTint();   //se pone rojo
     this.burnTick(); // la primera tanda cae nada más tocarle
   }
 
@@ -164,6 +169,7 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
     if (!this.active || this.burnLeft <= 0) { //ha muerto o ya no le queda quemadura
       this.burnTimer.remove();
       this.burnTimer = null;
+      this.updateTint(); //se le quita el rojo
       return;
     }
     const tick = Math.min(this.burnTickDamage, this.burnLeft); //si le queda menos de lo que toca, solo hace ese daño
@@ -267,7 +273,9 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
     if (!this.active) return;  // ha muerto antes de que acabe el efecto
 
     if (this.flashing) this.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);           //golpe: blanco
+    else if (this.rootTimer) this.setTint(ROOT_TINT).setTintMode(Phaser.TintModes.SCREEN);  //enraizado: verde
     else if (this.slowTimer) this.setTint(SLOW_TINT).setTintMode(Phaser.TintModes.SCREEN);  //ralentizado: azul
+    else if (this.burnTimer) this.setTint(BURN_TINT).setTintMode(Phaser.TintModes.SCREEN);  //quemándose: rojo
     else this.clearTint();                                                                   //normal
   }
 
